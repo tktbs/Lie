@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IST CLUB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* 最初の画面 */
+.hero {
+  min-height: 100svh;
+  background: #111827;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.logo {
+  color: #9ca3af;
+  letter-spacing: 5px;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 7vw, 48px);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 25px;
+  color: #9ca3af;
+  font-size: 13px;
+  letter-spacing: 3px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(8px); }
+}
+
+/* 入力欄 */
+.entry {
+  min-height: 100vh;
+  background: #f3f4f6;
+  padding: 70px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.entry h2 {
+  font-size: 30px;
+  margin-top: 30px;
+  margin-bottom: 35px;
+}
+
+.input-area {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 25px;
+}
+
+.input-area label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.input-area input {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: white;
+}
+
+/* 送信ボタン */
+.submit-button {
+  width: 100%;
+  max-width: 400px;
+  padding: 16px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #111827;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.submit-button:active {
+  transform: scale(0.98);
+}
+
+.submit-button.done {
+  background: #16a34a;
+}
+
+/* ネタばらし */
+.finish {
+  min-height: 80vh;
+  background: #111827;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px;
+}
+
+.finish h2 {
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.finish p {
+  font-size: 17px;
+  line-height: 2;
+  max-width: 500px;
+}
+
+.finish .notice {
+  color: #9ca3af;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.finish small {
+  margin-top: 50px;
+  color: #9ca3af;
+  letter-spacing: 4px;
+}
+
+/* 仮入部案内 */
+.trial {
+  min-height: 60vh;
+  background: #f3f4f6;
+  color: #111827;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 25px;
+}
+
+.trial h2 {
+  font-size: 28px;
+  margin-bottom: 35px;
+}
+
+.trial p {
+  font-size: 18px;
+  line-height: 2;
+  max-width: 500px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 最初の画面 -->
+<section class="hero">
+  <div class="logo">IST CLUB</div>
+
+  <h1>
+    このページを開いた者は<br>
+    IST部に入部するものとする
+  </h1>
+
+  <div class="scroll">SCROLL DOWN ↓</div>
+</section>
+
+<!-- 入力欄 -->
+<section class="entry">
+  <h2>入部手続き</h2>
+
+  <div class="input-area">
+    <label for="class">クラス</label>
+    <input type="text" id="class" placeholder="例：101">
+  </div>
+
+  <div class="input-area">
+    <label for="number">出席番号</label>
+    <input type="number" id="number" placeholder="例：1">
+  </div>
+
+  <button class="submit-button" id="submitButton"
+    onclick="submitForm()">
+    送信
+  </button>
+</section>
+
+<!-- ネタばらし -->
+<section class="finish">
+  <h2>冗談です。</h2>
+
+  <p>
+    安易にリンクを開くのは気をつけましょう。<br>
+    冗談じゃ済まなくなる可能性があります。
+  </p>
+
+  <p class="notice">
+    ※入力したクラス、出席番号はどこにも送られないので安心してね！
+  </p>
+
+  <small>WELCOME TO IST CLUB</small>
+</section>
+
+<!-- 仮入部案内 -->
+<section class="trial">
+  <h2>仮入部のご案内</h2>
+
+  <p>
+    ここに仮入部の案内を記入
+  </p>
+</section>
+
+<script>
+function submitForm() {
+  // 入力内容を消去
+  document.getElementById("class").value = "";
+  document.getElementById("number").value = "";
+
+  // ボタンの表示を変更
+  const button = document.getElementById("submitButton");
+  button.textContent = "送信しました";
+  button.classList.add("done");
+
+  // 2回目以降の操作を防止
+  button.disabled = true;
+}
+</script>
+
+</body>
+</html>
