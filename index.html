@@ -41,9 +41,10 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(28px, 7vw, 48px);
+  font-size: clamp(22px, 5.5vw, 48px);
   line-height: 1.8;
   margin: 0;
+  text-wrap: balance;
 }
 
 .scroll {
@@ -70,7 +71,7 @@ body {
 }
 
 .entry h2 {
-  font-size: 30px;
+  font-size: clamp(24px, 4vw, 30px);
   margin-top: 30px;
   margin-bottom: 35px;
 }
@@ -134,14 +135,28 @@ body {
 }
 
 .finish h2 {
-  font-size: 36px;
+  font-size: clamp(28px, 5vw, 36px);
   margin-bottom: 25px;
+  text-wrap: balance;
 }
 
 .finish p {
-  font-size: 17px;
+  font-size: clamp(14px, 2.5vw, 17px);
   line-height: 2;
   max-width: 500px;
+  text-wrap: pretty;
+}
+
+/* 最初の文章の改行設定 */
+.finish p:first-of-type {
+  font-size: clamp(12px, 2.5vw, 17px);
+  white-space: nowrap;
+}
+
+@media (max-width: 450px) {
+  .finish p:first-of-type {
+    white-space: normal;
+  }
 }
 
 .finish .notice {
@@ -170,14 +185,15 @@ body {
 }
 
 .trial h2 {
-  font-size: 28px;
+  font-size: clamp(23px, 4vw, 28px);
   margin-bottom: 35px;
 }
 
 .trial p {
-  font-size: 18px;
+  font-size: clamp(14px, 2.5vw, 18px);
   line-height: 2;
   max-width: 500px;
+  text-wrap: pretty;
 }
 </style>
 </head>
@@ -274,7 +290,7 @@ body {
   <h2>冗談です。</h2>
 
   <p>
-    安易にリンクを開くのは気をつけましょう。<br>
+    安易にリンクを開くのは<span class="mobile-break"><br></span>気をつけましょう。<br>
     冗談じゃ済まなくなる可能性があります。
   </p>
 
